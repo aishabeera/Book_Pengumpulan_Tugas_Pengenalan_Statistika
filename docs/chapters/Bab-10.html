@@ -208,7 +208,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Bab-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bab3</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bab-11.html</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -490,18 +490,18 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><strong>Tentukan arah sebelum melihat data</strong>. Memilih uji satu arah <strong>setelah</strong> melihat arah selisih pada data adalah kecurangan: p-value menjadi separuhnya secara tidak sah. Jika ragu, gunakan uji dua arah.</p>
+<p><strong>Tentukan arah sebelum melihat data</strong>. Arah uji harus diputuskan sebelum data dilihat. Kalau arah baru dipilih setelah tahu data condong ke mana, hasilnya jadi lebih mudah tampak signifikan secara tidak jujur, sebab p-value seolah-olah berkurang setengahnya. Kalau tidak yakin arahnya, pakai uji dua arah saja.</p>
 </section>
 </section>
 <section id="komponen-uji-hipotesis" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="komponen-uji-hipotesis"><span class="header-section-number">2.3</span> Komponen Uji Hipotesis</h2>
 <section id="tingkat-signifikansi-α" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="tingkat-signifikansi-α"><span class="header-section-number">2.3.1</span> Tingkat Signifikansi (α)</h3>
-<p>α adalah <strong>batas peluang kesalahan Tipe I</strong> yang bersedia kita tanggung – peluang menolak <span class="math inline">\(H_0\)</span> padahal <span class="math inline">\(H_0\)</span> benar. Nilai yang umum: 0,05; 0,01; atau 0,10. α <strong>ditetapkan sebelum</strong> data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.</p>
+<p>α adalah <strong>batas peluang kesalahan Tipe I</strong> yang bersedia kita tanggung – peluang menolak <span class="math inline">\(H_0\)</span> padahal <span class="math inline">\(H_0\)</span> benar. Nilai yang umum: 0,05; 0,01; atau 0,10. α <strong>ditetapkan sebelum</strong> data dianalisis, disesuaikan dengan seberapa berat dampaknya kalau kesalahan Tipe I terjadi.</p>
 </section>
 <section id="statistik-uji" class="level3" data-number="2.3.2">
 <h3 data-number="2.3.2" class="anchored" data-anchor-id="statistik-uji"><span class="header-section-number">2.3.2</span> Statistik Uji</h3>
-<p>Statistik uji mengukur <strong>seberapa jauh</strong> estimasi sampel dari nilai <span class="math inline">\(H_0\)</span>, dalam satuan standard error:</p>
+<p>Statistik uji mengukur <strong>seberapa jauh</strong> hasil dari sampel menyimpang dari nilai yang diklaim di <span class="math inline">\(H_0\)</span>, dengan satuan standard error:</p>
 <p><span class="math display">\[\text{statistik uji} = \frac{\text{estimasi} - \text{nilai di } H_0}{SE} \qquad\qquad z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}\]</span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>z_hitung <span class="ot">&lt;-</span> (xbar <span class="sc">-</span> mu0) <span class="sc">/</span> se</span>
@@ -510,11 +510,11 @@ window.Quarto = {
 <pre><code>[1] -2.4</code></pre>
 </div>
 </div>
-<p>Rata-rata sampel berada 2.4 <em>standard error</em> di bawah nilai yang diklaim.</p>
+<p>Rata-rata sampel berada 2.4 <em>standard error</em> di bawah nilai yang diklaim. Tanda negatif menunjukkan arahnya ke bawah, sedangkan besarnya (2,4) menunjukkan penyimpangannya cukup jauh. Pada uji dua arah dengan α = 0,05, nilai |z| ini melewati batas 1,96, sehingga menjadi bukti yang cukup kuat untuk menolak <span class="math inline">\(H_0\)</span>.</p>
 </section>
 <section id="nilai-kritis-dan-daerah-penolakan" class="level3" data-number="2.3.3">
 <h3 data-number="2.3.3" class="anchored" data-anchor-id="nilai-kritis-dan-daerah-penolakan"><span class="header-section-number">2.3.3</span> Nilai Kritis dan Daerah Penolakan</h3>
-<p><strong>Nilai kritis</strong> adalah batas yang memisahkan daerah “tidak mengejutkan” dan daerah penolakan, ditentukan oleh α dan arah uji.</p>
+<p><strong>Nilai kritis</strong> adalah batas yang memisahkan daerah “tidak mengejutkan” (statistik uji wajar terjadi bila H₀ benar) dari daerah penolakan (terlalu ekstrem untuk dianggap kebetulan). Letak batasnya ditentukan oleh α dan arah uji. Bila statistik uji jatuh di daerah penolakan, H₀ ditolak.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Dua_arah =</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> alpha <span class="sc">/</span> <span class="dv">2</span>), <span class="at">Kanan =</span> <span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> alpha), <span class="at">Kiri =</span> <span class="fu">qnorm</span>(alpha))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -553,7 +553,7 @@ window.Quarto = {
 </section>
 <section id="p-value" class="level3" data-number="2.3.4">
 <h3 data-number="2.3.4" class="anchored" data-anchor-id="p-value"><span class="header-section-number">2.3.4</span> P-Value</h3>
-<p><strong><em>P-value</em></strong> adalah peluang memperoleh statistik uji <strong>seekstrem atau lebih ekstrem</strong> daripada yang teramati, <strong>dengan asumsi <span class="math inline">\(H_0\)</span> benar</strong>.</p>
+<p><strong><em>P-value</em></strong> adalah peluang memperoleh statistik uji <strong>seekstrem atau lebih ekstrem</strong> daripada yang teramati, <strong>dengan asumsi <span class="math inline">\(H_0\)</span> benar</strong>. Semakin kecil p-value, semakin sulit hasil sampel dijelaskan sebagai kebetulan belaka jika <span class="math inline">\(H_0\)</span> benar, sehingga bukti terhadap <span class="math inline">\(H_0\)</span> semakin kuat. Bila p-value ≤ α, <span class="math inline">\(H_0\)</span> ditolak.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -2071,8 +2071,8 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((li
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../chapters/Bab-11.html" class="pagination-link" aria-label="Bab3">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bab3</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/Bab-11.html" class="pagination-link" aria-label="Bab-11.html">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bab-11.html</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

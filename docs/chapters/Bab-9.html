@@ -208,7 +208,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Bab-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bab3</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Bab-11.html</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -746,7 +746,7 @@ window.Quarto = {
 <h2 data-number="1.6" class="anchored" data-anchor-id="estimasi"><span class="header-section-number">1.6</span> Estimasi</h2>
 <section id="point-estimate" class="level3" data-number="1.6.1">
 <h3 data-number="1.6.1" class="anchored" data-anchor-id="point-estimate"><span class="header-section-number">1.6.1</span> Point Estimate</h3>
-<p><em>Point estimate</em> adalah <strong>satu angka</strong> yang menaksir parameter.</p>
+<p><em>Point estimate</em> adalah <strong>satu angka tunggal</strong> yang dihitung dari data sampel untuk memperkirakan nilai parameter populasi yang sebenarnya tidak diketahui.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -778,11 +778,11 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Kelemahan <em>point estimate</em>: hampir pasti <strong>tidak tepat sama</strong> dengan parameter, dan tidak memberitahu seberapa jauh melesetnya.</p>
+<p>Kelemahan <em>point estimate</em>: hampir pasti <strong>tidak tepat sama</strong> dengan parameter yang ditaksir, dan tidak memberi informasi seberapa jauh taksiran itu mungkin menyimpang, sehingga ketidakpastiannya tidak terlihat.</p>
 </section>
 <section id="confidence-interval-selang-kepercayaan" class="level3" data-number="1.6.2">
 <h3 data-number="1.6.2" class="anchored" data-anchor-id="confidence-interval-selang-kepercayaan"><span class="header-section-number">1.6.2</span> Confidence Interval (Selang Kepercayaan)</h3>
-<p>Selang kepercayaan memberikan <strong>rentang nilai yang masuk akal</strong> bagi parameter:</p>
+<p>Selang kepercayaan memberikan <strong>rentang nilai yang masuk akal</strong> bagi parameter populasi yang dihitung dari data sampel:</p>
 <p><span class="math display">\[\text{Point estimate} \pm \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}\]</span> ### CI untuk Mean, σ Diketahui (z)</p>
 <p><span class="math display">\[\bar{x} \pm z_{\alpha/2} \frac{\sigma}{\sqrt{n}}\]</span></p>
 <table class="caption-top table">
@@ -1047,7 +1047,7 @@ attr(,"conf.level")
 </section>
 <section id="menentukan-ukuran-sampel" class="level2" data-number="1.7">
 <h2 data-number="1.7" class="anchored" data-anchor-id="menentukan-ukuran-sampel"><span class="header-section-number">1.7</span> Menentukan Ukuran Sampel</h2>
-<p>Sebelum survei, peneliti biasanya menetapkan <em>margin of error</em> (E) yang diinginkan lalu menghitung <em>n minimum</em> (<strong>selalu dibulatkan ke atas</strong>).</p>
+<p>Sebelum survei, peneliti biasanya menetapkan <em>margin of error</em> (E) yang diinginkan dan masih bisa diterima, lalu menghitung <em>n minimum</em> yang dibutuhkan agar selang kepercayaan tidak lebih lebar dari E. Hasil hitungan selalu <strong>dibulatkan ke atas</strong>, sebab membulatkan ke bawah membuat sampel kurang dari yang diperlukan sehingga margin of error melebihi target.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>n_mean <span class="ot">&lt;-</span> <span class="cf">function</span>(sigma, E, <span class="at">conf =</span> <span class="fl">0.95</span>) <span class="fu">ceiling</span>((<span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> conf) <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">*</span> sigma <span class="sc">/</span> E)<span class="sc">^</span><span class="dv">2</span>)</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>n_prop <span class="ot">&lt;-</span> <span class="cf">function</span>(E, <span class="at">p =</span> <span class="fl">0.5</span>, <span class="at">conf =</span> <span class="fl">0.95</span>) <span class="fu">ceiling</span>(<span class="fu">qnorm</span>(<span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> conf) <span class="sc">/</span> <span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> E<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -1091,8 +1091,8 @@ attr(,"conf.level")
 </table>
 </div>
 </div>
-<p>Survei nasional dengan <em>margin of error</em> sekitar ± 3% memerlukan sekitar 1.000–1.100 responden, <strong>berapa pun ukuran populasinya</strong> (asalkan populasi jauh lebih besar dari sampel). Memperkecil <em>margin of error</em> dari 2% ke 1% memerlukan sampel empat kali lipat.</p>
-<p><strong>Ukuran sampel tidak menyembuhkan bias</strong>. Rumus di atas hanya mengendalikan <strong>galat acak</strong>. Jika metode sampling bias (Pertemuan 3), sampel sebesar apa pun tetap menghasilkan selang yang presisi di tempat yang salah.</p>
+<p><strong>Ukuran populasi hampir tidak berpengaruh</strong>, yang menentukan adalah presisi yang diinginkan. Survei nasional dengan <em>margin of error</em> sekitar ± 3% memerlukan sekitar 1.000–1.100 responden, <strong>berapa pun ukuran populasinya</strong> (asalkan populasi jauh lebih besar dari sampel). Memperkecil <em>margin of error</em> dari 2% ke 1% memerlukan sampel empat kali lipat.</p>
+<p><strong>Ukuran sampel tidak menyembuhkan bias</strong>. Rumus di atas hanya mengendalikan <strong>galat acak</strong>, yaitu variasi yang muncul semata-mata karena kebetulan siapa yang terambil ke dalam sampel. Jika metode sampling bias (Pertemuan 3), sampel sebesar apa pun tetap menghasilkan selang yang presisi di tempat yang salah.</p>
 </section>
 <section id="studi-kasus-komprehensif-survei-adopsi-qris-umkm" class="level2" data-number="1.8">
 <h2 data-number="1.8" class="anchored" data-anchor-id="studi-kasus-komprehensif-survei-adopsi-qris-umkm"><span class="header-section-number">1.8</span> Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM</h2>

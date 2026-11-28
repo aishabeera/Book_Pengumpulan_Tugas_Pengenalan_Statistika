@@ -239,7 +239,7 @@ text(c(100, 400), sigma / sqrt(c(100, 400)), pos = 3,
 
 ### Point Estimate
 
-*Point estimate* adalah **satu angka** yang menaksir parameter.
+*Point estimate* adalah **satu angka tunggal**  yang dihitung dari data sampel untuk memperkirakan nilai parameter populasi yang sebenarnya tidak diketahui.
 
 | Parameter | *Point estimate* | Penaksir tak bias? |
 |:--:|:--:|:--|
@@ -248,11 +248,11 @@ text(c(100, 400), sigma / sqrt(c(100, 400)), pos = 3,
 | $\sigma^2$ | $s^2$ (pembagi $n-1$) | Ya |
 | $\sigma$ | $s$ | Sedikit bias (diabaikan dalam praktik) |
 
-Kelemahan *point estimate*: hampir pasti **tidak tepat sama** dengan parameter, dan tidak memberitahu seberapa jauh melesetnya.
+Kelemahan *point estimate*: hampir pasti **tidak tepat sama** dengan parameter yang ditaksir, dan tidak memberi informasi seberapa jauh taksiran itu mungkin menyimpang, sehingga ketidakpastiannya tidak terlihat.
 
 ### Confidence Interval (Selang Kepercayaan)
 
-Selang kepercayaan memberikan **rentang nilai yang masuk akal** bagi parameter:
+Selang kepercayaan memberikan **rentang nilai yang masuk akal** bagi parameter populasi yang dihitung dari data sampel:
 
 $$\text{Point estimate} \pm \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}$$
 ### CI untuk Mean, σ Diketahui (z)
@@ -380,9 +380,7 @@ knitr::kable(tabel_lebar, caption = "Table 13: Lebar CI (s = 3) menurut ukuran s
 
 ## Menentukan Ukuran Sampel
 
-Sebelum survei, peneliti biasanya menetapkan *margin of error* (E) yang diinginkan lalu menghitung *n minimum* (**selalu dibulatkan ke atas**).
-
-
+Sebelum survei, peneliti biasanya menetapkan *margin of error* (E) yang diinginkan dan masih bisa diterima, lalu menghitung *n minimum* yang dibutuhkan agar selang kepercayaan tidak lebih lebar dari E. Hasil hitungan selalu **dibulatkan ke atas**, sebab membulatkan ke bawah membuat sampel kurang dari yang diperlukan sehingga margin of error melebihi target.
 
 ```{r}
 n_mean <- function(sigma, E, conf = 0.95) ceiling((qnorm(1 - (1 - conf) / 2) * sigma / E)^2)
@@ -397,11 +395,9 @@ knitr::kable(data.frame(MoE = c("5%", "3%", "2%", "1%"),
 caption = "Table 15: Ukuran sampel survei proporsi (p = 0,5; kepercayaan 95%)")
 ```
 
-Survei nasional dengan *margin of error* sekitar ± 3% memerlukan sekitar 1.000–1.100 responden, **berapa pun ukuran populasinya** (asalkan populasi jauh lebih besar dari sampel). Memperkecil *margin of error* dari 2% ke 1% memerlukan sampel empat kali lipat.
+**Ukuran populasi hampir tidak berpengaruh**, yang menentukan adalah presisi yang diinginkan. Survei nasional dengan *margin of error* sekitar ± 3% memerlukan sekitar 1.000–1.100 responden, **berapa pun ukuran populasinya** (asalkan populasi jauh lebih besar dari sampel). Memperkecil *margin of error* dari 2% ke 1% memerlukan sampel empat kali lipat.
 
-**Ukuran sampel tidak menyembuhkan bias**. Rumus di atas hanya mengendalikan
-**galat acak**. Jika metode sampling bias (Pertemuan 3), sampel sebesar apa pun tetap
-menghasilkan selang yang presisi di tempat yang salah.
+**Ukuran sampel tidak menyembuhkan bias**. Rumus di atas hanya mengendalikan **galat acak**, yaitu variasi yang muncul semata-mata karena kebetulan siapa yang terambil ke dalam sampel. Jika metode sampling bias (Pertemuan 3), sampel sebesar apa pun tetap menghasilkan selang yang presisi di tempat yang salah.
 
 ## Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM
 

@@ -65,17 +65,17 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 | lebih dari, meningkat, melebihi, lebih baik | $>$ |
 | kurang dari, menurun, lebih rendah, lebih cepat (waktu) | $<$ |
 
-**Tentukan arah sebelum melihat data**. Memilih uji satu arah **setelah** melihat arah selisih pada data adalah kecurangan: p-value menjadi separuhnya secara tidak sah. Jika ragu, gunakan uji dua arah.
+**Tentukan arah sebelum melihat data**. Arah uji harus diputuskan sebelum data dilihat. Kalau arah baru dipilih setelah tahu data condong ke mana, hasilnya jadi lebih mudah tampak signifikan secara tidak jujur, sebab p-value seolah-olah berkurang setengahnya. Kalau tidak yakin arahnya, pakai uji dua arah saja.
 
 ## Komponen Uji Hipotesis
 
 ### Tingkat Signifikansi (α)
 
-α adalah **batas peluang kesalahan Tipe I** yang bersedia kita tanggung – peluang menolak $H_0$ padahal $H_0$ benar. Nilai yang umum: 0,05; 0,01; atau 0,10. α **ditetapkan sebelum** data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.
+α adalah **batas peluang kesalahan Tipe I** yang bersedia kita tanggung – peluang menolak $H_0$ padahal $H_0$ benar. Nilai yang umum: 0,05; 0,01; atau 0,10. α **ditetapkan sebelum** data dianalisis, disesuaikan dengan seberapa berat dampaknya kalau kesalahan Tipe I terjadi.
 
 ### Statistik Uji
 
-Statistik uji mengukur **seberapa jauh** estimasi sampel dari nilai $H_0$, dalam satuan standard error:
+Statistik uji mengukur **seberapa jauh** hasil dari sampel menyimpang dari nilai yang diklaim di $H_0$, dengan satuan standard error:
 
 $$\text{statistik uji} = \frac{\text{estimasi} - \text{nilai di } H_0}{SE} \qquad\qquad z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$$
 
@@ -84,11 +84,11 @@ z_hitung <- (xbar - mu0) / se
 z_hitung
 ```
 
-Rata-rata sampel berada 2.4 *standard error* di bawah nilai yang diklaim.
+Rata-rata sampel berada 2.4 *standard error* di bawah nilai yang diklaim. Tanda negatif menunjukkan arahnya ke bawah, sedangkan besarnya (2,4) menunjukkan penyimpangannya cukup jauh. Pada uji dua arah dengan α = 0,05, nilai |z| ini melewati batas 1,96, sehingga menjadi bukti yang cukup kuat untuk menolak $H_0$.
 
 ### Nilai Kritis dan Daerah Penolakan
 
-**Nilai kritis** adalah batas yang memisahkan daerah “tidak mengejutkan” dan daerah penolakan, ditentukan oleh α dan arah uji.
+**Nilai kritis** adalah batas yang memisahkan daerah "tidak mengejutkan" (statistik uji wajar terjadi bila H₀ benar) dari daerah penolakan (terlalu ekstrem untuk dianggap kebetulan). Letak batasnya ditentukan oleh α dan arah uji. Bila statistik uji jatuh di daerah penolakan, H₀ ditolak.
 
 ```{r}
 alpha <- 0.05
@@ -120,7 +120,7 @@ Daerah merah adalah **daerah penolakan**, luasnya α = 0,05. Pada uji dua arah, 
 
 ### P-Value
 
-***P-value*** adalah peluang memperoleh statistik uji **seekstrem atau lebih ekstrem** daripada yang teramati, **dengan asumsi $H_0$ benar**.
+***P-value*** adalah peluang memperoleh statistik uji **seekstrem atau lebih ekstrem** daripada yang teramati, **dengan asumsi $H_0$ benar**. Semakin kecil p-value, semakin sulit hasil sampel dijelaskan sebagai kebetulan belaka jika $H_0$ benar, sehingga bukti terhadap $H_0$ semakin kuat. Bila p-value ≤ α, $H_0$ ditolak.
 
 | Arah uji | $P$-value |
 |:--|:--|
