@@ -8,7 +8,7 @@
 
 <meta name="description" content="Deskripsi singkat tentang buku">
 
-<title>Uji Two-Way ANOVA – Quarto Template</title>
+<title>Two-Way ANOVA – Quarto Template</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -157,7 +157,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/Bab-13.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Uji Two-Way ANOVA</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/Bab-13.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Two-Way ANOVA</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -220,7 +220,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/Bab-13.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Uji Two-Way ANOVA</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Two-Way ANOVA</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -295,7 +295,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Uji Two-Way ANOVA</h1>
+<h1 class="title">Two-Way ANOVA</h1>
 </div>
 
 
@@ -365,7 +365,7 @@ window.Quarto = {
 <p><strong>Click-Through Rate (CTR)</strong> adalah persentase tayangan iklan yang diklik: (jumlah klik ÷ jumlah tayangan) × 100%. Semakin tinggi CTR, semakin efektif iklan menarik klik.</p>
 </blockquote>
 <blockquote class="blockquote">
-<p><strong>Definisi: data simulasi, <code>set.seed()</code>, <code>rnorm()</code>, dan <code>expand.grid()</code>.</strong> Data pada contoh ini dibangkitkan komputer, bukan hasil pengukuran nyata. <code>rnorm(n, mean, sd)</code> membangkitkan <span class="math inline">\(n\)</span> bilangan acak berdistribusi normal. <code>set.seed()</code> mengunci bilangan acak agar hasil bisa diulang dan sama. <code>expand.grid()</code> membuat tabel berisi semua kombinasi taraf dari beberapa faktor, yaitu kerangka desain faktorial.</p>
+<p><strong>Data simulasi, <code>set.seed()</code>, <code>rnorm()</code>, dan <code>expand.grid()</code>.</strong> Data pada contoh ini dibangkitkan komputer, bukan hasil pengukuran nyata. <code>rnorm(n, mean, sd)</code> membangkitkan <span class="math inline">\(n\)</span> bilangan acak berdistribusi normal. <code>set.seed()</code> mengunci bilangan acak agar hasil bisa diulang dan sama. <code>expand.grid()</code> membuat tabel berisi semua kombinasi taraf dari beberapa faktor, yaitu kerangka desain faktorial.</p>
 </blockquote>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1301</span>)</span>
@@ -407,7 +407,7 @@ window.Quarto = {
 <section id="tabel-mean-sel-dan-mean-marginal" class="level3">
 <h3 class="anchored" data-anchor-id="tabel-mean-sel-dan-mean-marginal">Tabel Mean Sel dan Mean Marginal</h3>
 <blockquote class="blockquote">
-<p><strong>Definisi: mean sel dan mean marginal.</strong> Mean sel adalah rata-rata observasi di dalam satu sel (satu kombinasi A dan B). Mean marginal adalah rata-rata satu taraf suatu faktor setelah dirata-ratakan atas semua taraf faktor lain. Disebut “marginal” karena ditulis di tepi (margin) tabel.</p>
+<p><strong>Mean sel dan mean marginal.</strong> Mean sel adalah rata-rata observasi di dalam satu sel (satu kombinasi A dan B). Mean marginal adalah rata-rata satu taraf suatu faktor setelah dirata-ratakan atas semua taraf faktor lain. Disebut “marginal” karena ditulis di tepi (margin) tabel.</p>
 </blockquote>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>tab_mean <span class="ot">&lt;-</span> <span class="fu">tapply</span>(iklan<span class="sc">$</span>ctr, <span class="fu">list</span>(iklan<span class="sc">$</span>format, iklan<span class="sc">$</span>platform), mean)</span>
@@ -458,7 +458,7 @@ window.Quarto = {
 <li><strong>Efek interaksi</strong>: apakah <strong>selisih</strong> Video – Gambar sama di setiap platform?</li>
 </ul>
 <blockquote class="blockquote">
-<p><strong>Definisi: efek utama dan efek interaksi.</strong> Efek utama adalah pengaruh rata-rata satu faktor terhadap variabel dependen, tanpa memperhatikan faktor lain. Efek interaksi muncul ketika pengaruh satu faktor <strong>berubah</strong> menurut taraf faktor lain. Jika tidak ada interaksi, efek kedua faktor bersifat aditif, artinya tinggal dijumlahkan.</p>
+<p><strong>Efek utama dan efek interaksi.</strong> Efek utama adalah pengaruh rata-rata satu faktor terhadap variabel dependen, tanpa memperhatikan faktor lain. Efek interaksi muncul ketika pengaruh satu faktor <strong>berubah</strong> menurut taraf faktor lain. Jika tidak ada interaksi, efek kedua faktor bersifat aditif, artinya tinggal dijumlahkan.</p>
 </blockquote>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(tab_mean[<span class="st">"Video"</span>, ] <span class="sc">-</span> tab_mean[<span class="st">"Gambar"</span>, ], <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -529,7 +529,7 @@ window.Quarto = {
 <p><span class="math display">\[y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}\]</span></p>
 <p>dengan <span class="math inline">\(\alpha_i\)</span> = efek taraf ke-<span class="math inline">\(i\)</span> faktor A, <span class="math inline">\(\beta_j\)</span> = efek taraf ke-<span class="math inline">\(j\)</span> faktor B, <span class="math inline">\((\alpha\beta)_{ij}\)</span> = efek interaksi, dan <span class="math inline">\(\varepsilon_{ijk}\)</span> = galat acak.</p>
 <blockquote class="blockquote">
-<p><strong>[TAMBAHAN] Definisi: komponen model.</strong> <span class="math inline">\(y_{ijk}\)</span> adalah observasi ke-<span class="math inline">\(k\)</span> pada sel taraf ke-<span class="math inline">\(i\)</span> faktor A dan taraf ke-<span class="math inline">\(j\)</span> faktor B. <span class="math inline">\(\mu\)</span> adalah rata-rata keseluruhan populasi. Efek <span class="math inline">\(\alpha_i\)</span> dan <span class="math inline">\(\beta_j\)</span> adalah simpangan mean taraf dari <span class="math inline">\(\mu\)</span>. Galat <span class="math inline">\(\varepsilon_{ijk}\)</span> adalah variasi acak yang tidak dijelaskan model. Biasanya diasumsikan <span class="math inline">\(\varepsilon \sim N(0, \sigma^2)\)</span>, yaitu normal, bermean nol, dan bervarians sama di semua sel.</p>
+<p>Komponen model, <span class="math inline">\(y_{ijk}\)</span> adalah observasi ke-<span class="math inline">\(k\)</span> pada sel taraf ke-<span class="math inline">\(i\)</span> faktor A dan taraf ke-<span class="math inline">\(j\)</span> faktor B. <span class="math inline">\(\mu\)</span> adalah rata-rata keseluruhan populasi. Efek <span class="math inline">\(\alpha_i\)</span> dan <span class="math inline">\(\beta_j\)</span> adalah simpangan mean taraf dari <span class="math inline">\(\mu\)</span>. Galat <span class="math inline">\(\varepsilon_{ijk}\)</span> adalah variasi acak yang tidak dijelaskan model. Biasanya diasumsikan <span class="math inline">\(\varepsilon \sim N(0, \sigma^2)\)</span>, yaitu normal, bermean nol, dan bervarians sama di semua sel.</p>
 </blockquote>
 </section>
 <section id="tiga-pasang-hipotesis" class="level3">
@@ -612,7 +612,7 @@ window.Quarto = {
 </table>
 <p>Suku interaksi mengukur seberapa jauh mean sel <strong>menyimpang dari yang diprediksi oleh efek utama saja</strong> (<span class="math inline">\(\bar{y}_{i\cdot} + \bar{y}_{\cdot j} - \bar{y}\)</span>).</p>
 <blockquote class="blockquote">
-<p><strong>Definisi: jumlah kuadrat (SS), derajat bebas (df), dan <em>grand mean</em>.</strong> SS adalah jumlah kuadrat selisih data terhadap suatu mean, ukuran besar variasi. <em>Grand mean</em> adalah rata-rata seluruh observasi. Derajat bebas adalah banyaknya nilai yang bebas bervariasi saat suatu SS dihitung. Pada desain seimbang, <span class="math inline">\(SST = SSA + SSB + SSAB + SSE\)</span> dan df-nya juga saling menjumlah.</p>
+<p><strong>Jumlah kuadrat (SS), derajat bebas (df), dan <em>grand mean</em>.</strong> SS adalah jumlah kuadrat selisih data terhadap suatu mean, ukuran besar variasi. <em>Grand mean</em> adalah rata-rata seluruh observasi. Derajat bebas adalah banyaknya nilai yang bebas bervariasi saat suatu SS dihitung. Pada desain seimbang, <span class="math inline">\(SST = SSA + SSB + SSAB + SSE\)</span> dan df-nya juga saling menjumlah.</p>
 </blockquote>
 </section>
 </section>
@@ -726,7 +726,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p>Pada desain dengan beberapa faktor, besar efek yang umum dilaporkan adalah <em>partial eta squared</em>: proporsi variasi yang dijelaskan sebuah efek, dari variasi efek itu ditambah galat.</p>
 <p><span class="math display">\[\eta^2_p = \frac{SS_{\text{efek}}}{SS_{\text{efek}} + SSE}\]</span></p>
 <blockquote class="blockquote">
-<p><strong>Definisi: besar efek (<em>effect size</em>).</strong> Besar efek mengukur <strong>seberapa besar</strong> pengaruh suatu faktor, berbeda dari <em>p-value</em> yang hanya menunjukkan apakah pengaruh itu cukup meyakinkan secara statistik. Dengan sampel besar, efek yang sangat kecil pun bisa signifikan. Karena itu besar efek dilaporkan bersama <em>p-value</em>.</p>
+<p><strong>Besar efek (<em>effect size</em>)</strong> mengukur <strong>seberapa besar</strong> pengaruh suatu faktor, berbeda dari <em>p-value</em> yang hanya menunjukkan apakah pengaruh itu cukup meyakinkan secara statistik. Dengan sampel besar, efek yang sangat kecil pun bisa signifikan. Karena itu besar efek dilaporkan bersama <em>p-value</em>.</p>
 </blockquote>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">setNames</span>(SS[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>] <span class="sc">/</span> (SS[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>] <span class="sc">+</span> SSE), <span class="fu">c</span>(<span class="st">"Format"</span>, <span class="st">"Platform"</span>, <span class="st">"Interaksi"</span>)), <span class="dv">3</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -778,7 +778,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h3 class="anchored" data-anchor-id="simple-effects-efek-format-di-setiap-platform">Simple Effects: Efek Format di Setiap Platform</h3>
 <p>Salah satu cara sederhana adalah menguji efek format <strong>di dalam setiap platform</strong>. Agar konsisten dengan model, taksiran galat memakai MSE dari model lengkap.</p>
 <blockquote class="blockquote">
-<p><strong>Definisi: <em>simple effects</em>, statistik t, <code>pt()</code>, dan koreksi Bonferroni.</strong> <em>Simple effects</em> adalah efek satu faktor pada satu taraf tertentu faktor lain. Statistik t = selisih mean ÷ galat baku selisih itu, dan <code>pt()</code> memberi peluang dari distribusi t. Karena kita melakukan 3 uji sekaligus, peluang kesalahan Tipe I (menolak <span class="math inline">\(H_0\)</span> yang benar) menggelembung. Koreksi Bonferroni mengatasinya dengan mengalikan <em>p-value</em> dengan banyaknya uji (di sini 3), dibatasi maksimum 1.</p>
+<p><strong><em>Simple effects</em>, statistik t, <code>pt()</code>, dan koreksi Bonferroni.</strong> <em>Simple effects</em> adalah efek satu faktor pada satu taraf tertentu faktor lain. Statistik t = selisih mean ÷ galat baku selisih itu, dan <code>pt()</code> memberi peluang dari distribusi t. Karena kita melakukan 3 uji sekaligus, peluang kesalahan Tipe I (menolak <span class="math inline">\(H_0\)</span> yang benar) menggelembung. Koreksi Bonferroni mengatasinya dengan mengalikan <em>p-value</em> dengan banyaknya uji (di sini 3), dibatasi maksimum 1.</p>
 </blockquote>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>MSE <span class="ot">&lt;-</span> MS; df_E <span class="ot">&lt;-</span> df_[<span class="dv">4</span>]</span>
@@ -945,7 +945,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h3 class="anchored" data-anchor-id="asumsi">Asumsi</h3>
 <p>Asumsinya sama dengan One-Way ANOVA, diterapkan pada <strong>setiap sel</strong>: observasi independen, residual kira-kira normal, dan varians antarsel kira-kira sama.</p>
 <blockquote class="blockquote">
-<p><strong>Definisi: independensi, residual, QQ-plot, dan homogenitas varians.</strong> Independensi berarti satu observasi tidak memengaruhi observasi lain. Residual adalah selisih observasi dengan mean selnya. QQ-plot membandingkan residual dengan kuantil distribusi normal: titik yang mengikuti garis menandakan residual kira-kira normal. Plot <em>residual vs fitted</em> yang sebarannya sama lebar di semua nilai fitted menandakan varians homogen (sama antarsel). Rasio SD terbesar/terkecil di bawah sekitar 2 biasanya dianggap aman.</p>
+<p><strong>Independensi, residual, QQ-plot, dan homogenitas varians.</strong> Independensi berarti satu observasi tidak memengaruhi observasi lain. Residual adalah selisih observasi dengan mean selnya. QQ-plot membandingkan residual dengan kuantil distribusi normal: titik yang mengikuti garis menandakan residual kira-kira normal. Plot <em>residual vs fitted</em> yang sebarannya sama lebar di semua nilai fitted menandakan varians homogen (sama antarsel). Rasio SD terbesar/terkecil di bawah sekitar 2 biasanya dianggap aman.</p>
 </blockquote>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
@@ -977,10 +977,10 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h3 class="anchored" data-anchor-id="data-tidak-seimbang-urutan-faktor-berpengaruh">Data Tidak Seimbang: Urutan Faktor Berpengaruh</h3>
 <p>Pada desain <strong>seimbang</strong>, SS setiap efek tidak bergantung pada urutan faktor dalam formula. Pada desain <strong>tidak seimbang</strong>, <code>aov()</code> memakai SS <strong>berurutan</strong> (<em>Type I</em>), sehingga hasil efek utama dapat berubah jika urutan faktor ditukar.</p>
 <blockquote class="blockquote">
-<p><strong>Definisi: SS Type I, II, dan III.</strong> Type I (berurutan) menghitung SS setiap faktor setelah faktor-faktor yang ditulis lebih dulu, sehingga bergantung pada urutan. Type II menghitung SS setiap efek utama setelah efek utama lain tanpa melibatkan interaksi. Type III menghitung SS setiap efek setelah <strong>semua</strong> efek lain, termasuk interaksi. Pada desain seimbang, ketiganya memberi hasil sama. Pada desain tidak seimbang, hasilnya bisa berbeda.</p>
+<p><strong>SS Type I, II, dan III.</strong> Type I (berurutan) menghitung SS setiap faktor setelah faktor-faktor yang ditulis lebih dulu, sehingga bergantung pada urutan. Type II menghitung SS setiap efek utama setelah efek utama lain tanpa melibatkan interaksi. Type III menghitung SS setiap efek setelah <strong>semua</strong> efek lain, termasuk interaksi. Pada desain seimbang, ketiganya memberi hasil sama. Pada desain tidak seimbang, hasilnya bisa berbeda.</p>
 </blockquote>
 <blockquote class="blockquote">
-<p><strong>Definisi: <code>sample()</code>.</strong> <code>sample(x, size)</code> mengambil <code>size</code> elemen acak dari <code>x</code> tanpa pengembalian. Di sini dipakai untuk membuang 7 baris acak agar desain menjadi tidak seimbang.</p>
+<p><strong><code>sample()</code>.</strong> <code>sample(x, size)</code> mengambil <code>size</code> elemen acak dari <code>x</code> tanpa pengembalian. Di sini dipakai untuk membuang 7 baris acak agar desain menjadi tidak seimbang.</p>
 </blockquote>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1302</span>)</span>
@@ -1011,9 +1011,6 @@ platform ditulis dahulu 5.6143 2.0801</code></pre>
 <p><strong>Konteks:</strong> Dataset <code>ToothGrowth</code> mencatat panjang odontoblas (<code>len</code>) pada 60 marmut yang menerima vitamin C melalui dua cara (<code>supp</code>: jus jeruk <code>OJ</code> atau asam askorbat <code>VC</code>) dalam tiga dosis (<code>dose</code>: 0,5; 1; 2 mg/hari). Setiap kombinasi berisi 10 marmut – desain faktorial <span class="math inline">\(2\times 3\)</span> yang seimbang. Pertanyaan: apakah cara pemberian dan dosis memengaruhi pertumbuhan, dan apakah pengaruh cara pemberian <strong>bergantung</strong> pada dosis?</p>
 <section id="langkah-1-eksplorasi" class="level3">
 <h3 class="anchored" data-anchor-id="langkah-1-eksplorasi">Langkah 1: Eksplorasi</h3>
-<blockquote class="blockquote">
-<p><strong>Definisi: mengapa <code>dose</code> diubah menjadi faktor.</strong> Dosis di data aslinya berupa angka (0,5; 1; 2). Jika dibiarkan numerik, <code>aov()</code> menganggapnya satu prediktor linear dengan 1 df. Dengan <code>factor()</code>, setiap dosis menjadi kelompok tersendiri dengan df = 2, sehingga desain berbentuk faktorial <span class="math inline">\(2\times 3\)</span> yang sebenarnya.</p>
-</blockquote>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>tg <span class="ot">&lt;-</span> ToothGrowth</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>tg<span class="sc">$</span>dose <span class="ot">&lt;-</span> <span class="fu">factor</span>(tg<span class="sc">$</span>dose)</span>
@@ -1190,7 +1187,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h3 class="anchored" data-anchor-id="latihan-utama-warpbreaks">Latihan Utama: <code>warpbreaks</code></h3>
 <p>Dataset <code>warpbreaks</code> mencatat jumlah benang putus (<code>breaks</code>) pada alat tenun untuk dua jenis wol (<code>wool</code>: A, B) dan tiga tingkat tegangan (<code>tension</code>: L, M, H), masing-masing 9 ulangan.</p>
 <blockquote class="blockquote">
-<p><strong>Definisi: data hitungan (<em>count data</em>) dan menjulur kanan.</strong> Data hitungan adalah data yang berupa cacahan bulat nonnegatif, seperti jumlah benang putus. Data seperti ini sering menjulur kanan (<em>right-skewed</em>): sebagian besar nilai kecil, dengan ekor panjang ke nilai besar. Variansnya biasanya ikut membesar bersama mean-nya, sehingga melanggar asumsi varians sama.</p>
+<p><strong>Data hitungan (<em>count data</em>) dan menjulur kanan.</strong> Data hitungan adalah data yang berupa cacahan bulat nonnegatif, seperti jumlah benang putus. Data seperti ini sering menjulur kanan (<em>right-skewed</em>): sebagian besar nilai kecil, dengan ekor panjang ke nilai besar. Variansnya biasanya ikut membesar bersama mean-nya, sehingga melanggar asumsi varians sama.</p>
 </blockquote>
 <section id="tugas-1-periksa-desain-dan-buat-tabel-mean-sel" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-1-periksa-desain-dan-buat-tabel-mean-sel">Tugas 1: Periksa desain dan buat tabel mean sel</h4>
@@ -1302,7 +1299,7 @@ B:H-B:M -10.0000 -25.3063  5.3063 0.3919</code></pre>
 <section id="tugas-6-tantangan-ulangi-dengan-transformasi-log" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-6-tantangan-ulangi-dengan-transformasi-log">Tugas 6 (Tantangan): Ulangi dengan transformasi log</h4>
 <blockquote class="blockquote">
-<p><strong>Definisi: transformasi log.</strong> Transformasi log mengganti setiap nilai <span class="math inline">\(y\)</span> dengan <span class="math inline">\(\log(y)\)</span>. Transformasi ini memampatkan nilai besar sehingga data yang menjulur kanan menjadi lebih simetris dan varians antarsel lebih seragam. Syaratnya semua nilai harus positif. Setelah transformasi, kesimpulan berlaku untuk skala log, bukan skala asli.</p>
+<p><strong>Transformasi log</strong> mengganti setiap nilai <span class="math inline">\(y\)</span> dengan <span class="math inline">\(\log(y)\)</span>. Transformasi ini memampatkan nilai besar sehingga data yang menjulur kanan menjadi lebih simetris dan varians antarsel lebih seragam. Syaratnya semua nilai harus positif. Setelah transformasi, kesimpulan berlaku untuk skala log, bukan skala asli.</p>
 </blockquote>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(<span class="fu">log</span>(breaks) <span class="sc">~</span> wool <span class="sc">*</span> tension, <span class="at">data =</span> warpbreaks))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>

@@ -1,4 +1,4 @@
-# Uji Two-Way ANOVA
+# Two-Way ANOVA
 
 ## Konsep Desain Faktorial
 
@@ -15,7 +15,7 @@ Desain ini disebut **faktorial** $2\times 3$: setiap taraf format dikombinasikan
 
 > **Click-Through Rate (CTR)** adalah persentase tayangan iklan yang diklik: (jumlah klik ÷ jumlah tayangan) × 100%. Semakin tinggi CTR, semakin efektif iklan menarik klik.
 
-> **Definisi: data simulasi, `set.seed()`, `rnorm()`, dan `expand.grid()`.** Data pada contoh ini dibangkitkan komputer, bukan hasil pengukuran nyata. `rnorm(n, mean, sd)` membangkitkan $n$ bilangan acak berdistribusi normal. `set.seed()` mengunci bilangan acak agar hasil bisa diulang dan sama. `expand.grid()` membuat tabel berisi semua kombinasi taraf dari beberapa faktor, yaitu kerangka desain faktorial.
+> **Data simulasi, `set.seed()`, `rnorm()`, dan `expand.grid()`.** Data pada contoh ini dibangkitkan komputer, bukan hasil pengukuran nyata. `rnorm(n, mean, sd)` membangkitkan $n$ bilangan acak berdistribusi normal. `set.seed()` mengunci bilangan acak agar hasil bisa diulang dan sama. `expand.grid()` membuat tabel berisi semua kombinasi taraf dari beberapa faktor, yaitu kerangka desain faktorial.
 
 ```{r}
 set.seed(1301)
@@ -42,7 +42,7 @@ table(iklan$format, iklan$platform)   # desain seimbang: 5 per sel
 
 ### Tabel Mean Sel dan Mean Marginal
 
-> **Definisi: mean sel dan mean marginal.** Mean sel adalah rata-rata observasi di dalam satu sel (satu kombinasi A dan B). Mean marginal adalah rata-rata satu taraf suatu faktor setelah dirata-ratakan atas semua taraf faktor lain. Disebut "marginal" karena ditulis di tepi (margin) tabel.
+> **Mean sel dan mean marginal.** Mean sel adalah rata-rata observasi di dalam satu sel (satu kombinasi A dan B). Mean marginal adalah rata-rata satu taraf suatu faktor setelah dirata-ratakan atas semua taraf faktor lain. Disebut "marginal" karena ditulis di tepi (margin) tabel.
 
 ```{r}
 tab_mean <- tapply(iklan$ctr, list(iklan$format, iklan$platform), mean)
@@ -55,7 +55,7 @@ knitr::kable(round(tab_lengkap, 3), caption = "Mean sel dan mean marginal CTR (%
 - **Efek utama platform**: bandingkan mean marginal **kolom** (rata-rata kedua format).
 - **Efek interaksi**: apakah **selisih** Video – Gambar sama di setiap platform?
 
-> **Definisi: efek utama dan efek interaksi.** Efek utama adalah pengaruh rata-rata satu faktor terhadap variabel dependen, tanpa memperhatikan faktor lain. Efek interaksi muncul ketika pengaruh satu faktor **berubah** menurut taraf faktor lain. Jika tidak ada interaksi, efek kedua faktor bersifat aditif, artinya tinggal dijumlahkan.
+> **Efek utama dan efek interaksi.** Efek utama adalah pengaruh rata-rata satu faktor terhadap variabel dependen, tanpa memperhatikan faktor lain. Efek interaksi muncul ketika pengaruh satu faktor **berubah** menurut taraf faktor lain. Jika tidak ada interaksi, efek kedua faktor bersifat aditif, artinya tinggal dijumlahkan.
 
 ```{r}
 round(tab_mean["Video", ] - tab_mean["Gambar", ], 3)
@@ -113,7 +113,7 @@ $$y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}$$
 
 dengan $\alpha_i$ = efek taraf ke-$i$ faktor A, $\beta_j$ = efek taraf ke-$j$ faktor B, $(\alpha\beta)_{ij}$ = efek interaksi, dan $\varepsilon_{ijk}$ = galat acak.
 
-> **Definisi: komponen model.** $y_{ijk}$ adalah observasi ke-$k$ pada sel taraf ke-$i$ faktor A dan taraf ke-$j$ faktor B. $\mu$ adalah rata-rata keseluruhan populasi. Efek $\alpha_i$ dan $\beta_j$ adalah simpangan mean taraf dari $\mu$. Galat $\varepsilon_{ijk}$ adalah variasi acak yang tidak dijelaskan model. Biasanya diasumsikan $\varepsilon \sim N(0, \sigma^2)$, yaitu normal, bermean nol, dan bervarians sama di semua sel.
+> Komponen model, $y_{ijk}$ adalah observasi ke-$k$ pada sel taraf ke-$i$ faktor A dan taraf ke-$j$ faktor B. $\mu$ adalah rata-rata keseluruhan populasi. Efek $\alpha_i$ dan $\beta_j$ adalah simpangan mean taraf dari $\mu$. Galat $\varepsilon_{ijk}$ adalah variasi acak yang tidak dijelaskan model. Biasanya diasumsikan $\varepsilon \sim N(0, \sigma^2)$, yaitu normal, bermean nol, dan bervarians sama di semua sel.
 
 ### Tiga Pasang Hipotesis
 
@@ -137,7 +137,7 @@ Notasi: $\bar{y}$ = *grand mean*; $\bar{y}_{i\cdot}$ = mean taraf $i$ faktor A; 
 
 Suku interaksi mengukur seberapa jauh mean sel **menyimpang dari yang diprediksi oleh efek utama saja** ($\bar{y}_{i\cdot} + \bar{y}_{\cdot j} - \bar{y}$).
 
-> **Definisi: jumlah kuadrat (SS), derajat bebas (df), dan *grand mean*.** SS adalah jumlah kuadrat selisih data terhadap suatu mean, ukuran besar variasi. *Grand mean* adalah rata-rata seluruh observasi. Derajat bebas adalah banyaknya nilai yang bebas bervariasi saat suatu SS dihitung. Pada desain seimbang, $SST = SSA + SSB + SSAB + SSE$ dan df-nya juga saling menjumlah.
+> **Jumlah kuadrat (SS), derajat bebas (df), dan *grand mean*.** SS adalah jumlah kuadrat selisih data terhadap suatu mean, ukuran besar variasi. *Grand mean* adalah rata-rata seluruh observasi. Derajat bebas adalah banyaknya nilai yang bebas bervariasi saat suatu SS dihitung. Pada desain seimbang, $SST = SSA + SSB + SSAB + SSE$ dan df-nya juga saling menjumlah.
 
 ## Tabel Two-Way ANOVA
 
@@ -192,7 +192,7 @@ Pada desain dengan beberapa faktor, besar efek yang umum dilaporkan adalah *part
 
 $$\eta^2_p = \frac{SS_{\text{efek}}}{SS_{\text{efek}} + SSE}$$
 
-> **Definisi: besar efek (*effect size*).** Besar efek mengukur **seberapa besar** pengaruh suatu faktor, berbeda dari *p-value* yang hanya menunjukkan apakah pengaruh itu cukup meyakinkan secara statistik. Dengan sampel besar, efek yang sangat kecil pun bisa signifikan. Karena itu besar efek dilaporkan bersama *p-value*.
+> **Besar efek (*effect size*)** mengukur **seberapa besar** pengaruh suatu faktor, berbeda dari *p-value* yang hanya menunjukkan apakah pengaruh itu cukup meyakinkan secara statistik. Dengan sampel besar, efek yang sangat kecil pun bisa signifikan. Karena itu besar efek dilaporkan bersama *p-value*.
 
 ```{r}
 round(setNames(SS[1:3] / (SS[1:3] + SSE), c("Format", "Platform", "Interaksi")), 3)
@@ -214,7 +214,7 @@ Pada contoh iklan, interaksi **signifikan**. Menyatakan "video lebih baik daripa
 
 Salah satu cara sederhana adalah menguji efek format **di dalam setiap platform**. Agar konsisten dengan model, taksiran galat memakai MSE dari model lengkap.
 
-> **Definisi: *simple effects*, statistik t, `pt()`, dan koreksi Bonferroni.** *Simple effects* adalah efek satu faktor pada satu taraf tertentu faktor lain. Statistik t = selisih mean ÷ galat baku selisih itu, dan `pt()` memberi peluang dari distribusi t. Karena kita melakukan 3 uji sekaligus, peluang kesalahan Tipe I (menolak $H_0$ yang benar) menggelembung. Koreksi Bonferroni mengatasinya dengan mengalikan *p-value* dengan banyaknya uji (di sini 3), dibatasi maksimum 1.
+> ***Simple effects*, statistik t, `pt()`, dan koreksi Bonferroni.** *Simple effects* adalah efek satu faktor pada satu taraf tertentu faktor lain. Statistik t = selisih mean ÷ galat baku selisih itu, dan `pt()` memberi peluang dari distribusi t. Karena kita melakukan 3 uji sekaligus, peluang kesalahan Tipe I (menolak $H_0$ yang benar) menggelembung. Koreksi Bonferroni mengatasinya dengan mengalikan *p-value* dengan banyaknya uji (di sini 3), dibatasi maksimum 1.
 
 ```{r}
 MSE <- MS; df_E <- df_[4]
@@ -250,7 +250,7 @@ knitr::kable(round(tk_tab[order(tk_tab$`p adj`), ][1:6, ], 4),
 
 Asumsinya sama dengan One-Way ANOVA, diterapkan pada **setiap sel**: observasi independen, residual kira-kira normal, dan varians antarsel kira-kira sama.
 
-> **Definisi: independensi, residual, QQ-plot, dan homogenitas varians.** Independensi berarti satu observasi tidak memengaruhi observasi lain. Residual adalah selisih observasi dengan mean selnya. QQ-plot membandingkan residual dengan kuantil distribusi normal: titik yang mengikuti garis menandakan residual kira-kira normal. Plot *residual vs fitted* yang sebarannya sama lebar di semua nilai fitted menandakan varians homogen (sama antarsel). Rasio SD terbesar/terkecil di bawah sekitar 2 biasanya dianggap aman.
+> **Independensi, residual, QQ-plot, dan homogenitas varians.** Independensi berarti satu observasi tidak memengaruhi observasi lain. Residual adalah selisih observasi dengan mean selnya. QQ-plot membandingkan residual dengan kuantil distribusi normal: titik yang mengikuti garis menandakan residual kira-kira normal. Plot *residual vs fitted* yang sebarannya sama lebar di semua nilai fitted menandakan varians homogen (sama antarsel). Rasio SD terbesar/terkecil di bawah sekitar 2 biasanya dianggap aman.
 
 ```{r}
 par(mfrow = c(1, 2))
@@ -274,9 +274,9 @@ round(max(sd_sel) / min(sd_sel), 2)
 
 Pada desain **seimbang**, SS setiap efek tidak bergantung pada urutan faktor dalam formula. Pada desain **tidak seimbang**, `aov()` memakai SS **berurutan** (*Type I*), sehingga hasil efek utama dapat berubah jika urutan faktor ditukar.
 
-> **Definisi: SS Type I, II, dan III.** Type I (berurutan) menghitung SS setiap faktor setelah faktor-faktor yang ditulis lebih dulu, sehingga bergantung pada urutan. Type II menghitung SS setiap efek utama setelah efek utama lain tanpa melibatkan interaksi. Type III menghitung SS setiap efek setelah **semua** efek lain, termasuk interaksi. Pada desain seimbang, ketiganya memberi hasil sama. Pada desain tidak seimbang, hasilnya bisa berbeda.
+> **SS Type I, II, dan III.** Type I (berurutan) menghitung SS setiap faktor setelah faktor-faktor yang ditulis lebih dulu, sehingga bergantung pada urutan. Type II menghitung SS setiap efek utama setelah efek utama lain tanpa melibatkan interaksi. Type III menghitung SS setiap efek setelah **semua** efek lain, termasuk interaksi. Pada desain seimbang, ketiganya memberi hasil sama. Pada desain tidak seimbang, hasilnya bisa berbeda.
 
-> **Definisi: `sample()`.** `sample(x, size)` mengambil `size` elemen acak dari `x` tanpa pengembalian. Di sini dipakai untuk membuang 7 baris acak agar desain menjadi tidak seimbang.
+> **`sample()`.** `sample(x, size)` mengambil `size` elemen acak dari `x` tanpa pengembalian. Di sini dipakai untuk membuang 7 baris acak agar desain menjadi tidak seimbang.
 
 ```{r}
 set.seed(1302)
@@ -297,8 +297,6 @@ SS efek utama berubah menurut urutan. Untuk data tidak seimbang, praktik yang le
 **Konteks:** Dataset `ToothGrowth` mencatat panjang odontoblas (`len`) pada 60 marmut yang menerima vitamin C melalui dua cara (`supp`: jus jeruk `OJ` atau asam askorbat `VC`) dalam tiga dosis (`dose`: 0,5; 1; 2 mg/hari). Setiap kombinasi berisi 10 marmut -- desain faktorial $2\times 3$ yang seimbang. Pertanyaan: apakah cara pemberian dan dosis memengaruhi pertumbuhan, dan apakah pengaruh cara pemberian **bergantung** pada dosis?
 
 ### Langkah 1: Eksplorasi
-
-> **Definisi: mengapa `dose` diubah menjadi faktor.** Dosis di data aslinya berupa angka (0,5; 1; 2). Jika dibiarkan numerik, `aov()` menganggapnya satu prediktor linear dengan 1 df. Dengan `factor()`, setiap dosis menjadi kelompok tersendiri dengan df = 2, sehingga desain berbentuk faktorial $2\times 3$ yang sebenarnya.
 
 ```{r}
 tg <- ToothGrowth
@@ -391,7 +389,7 @@ Jika dosis rendah--sedang yang dipakai, pilih jus jeruk. Pada dosis tinggi, cara
 
 Dataset `warpbreaks` mencatat jumlah benang putus (`breaks`) pada alat tenun untuk dua jenis wol (`wool`: A, B) dan tiga tingkat tegangan (`tension`: L, M, H), masing-masing 9 ulangan.
 
-> **Definisi: data hitungan (*count data*) dan menjulur kanan.** Data hitungan adalah data yang berupa cacahan bulat nonnegatif, seperti jumlah benang putus. Data seperti ini sering menjulur kanan (*right-skewed*): sebagian besar nilai kecil, dengan ekor panjang ke nilai besar. Variansnya biasanya ikut membesar bersama mean-nya, sehingga melanggar asumsi varians sama.
+> **Data hitungan (*count data*) dan menjulur kanan.** Data hitungan adalah data yang berupa cacahan bulat nonnegatif, seperti jumlah benang putus. Data seperti ini sering menjulur kanan (*right-skewed*): sebagian besar nilai kecil, dengan ekor panjang ke nilai besar. Variansnya biasanya ikut membesar bersama mean-nya, sehingga melanggar asumsi varians sama.
 
 #### Tugas 1: Periksa desain dan buat tabel mean sel
 
@@ -458,7 +456,7 @@ round(tk_wb$`wool:tension`[c("A:M-A:L", "A:H-A:L", "A:H-A:M",
 
 #### Tugas 6 (Tantangan): Ulangi dengan transformasi log
 
-> **Definisi: transformasi log.** Transformasi log mengganti setiap nilai $y$ dengan $\log(y)$. Transformasi ini memampatkan nilai besar sehingga data yang menjulur kanan menjadi lebih simetris dan varians antarsel lebih seragam. Syaratnya semua nilai harus positif. Setelah transformasi, kesimpulan berlaku untuk skala log, bukan skala asli.
+> **Transformasi log** mengganti setiap nilai $y$ dengan $\log(y)$. Transformasi ini memampatkan nilai besar sehingga data yang menjulur kanan menjadi lebih simetris dan varians antarsel lebih seragam. Syaratnya semua nilai harus positif. Setelah transformasi, kesimpulan berlaku untuk skala log, bukan skala asli.
 
 ```{r}
 summary(aov(log(breaks) ~ wool * tension, data = warpbreaks))

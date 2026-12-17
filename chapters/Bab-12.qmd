@@ -29,8 +29,6 @@ Pendekatan 15 uji t "menemukan" perbedaan palsu jauh lebih sering dari 5%, sedan
 
 > **Uji t dan banyaknya pasangan $\binom{k}{2}$.** *Uji t* dua sampel menguji apakah mean dua kelompok berbeda. Koefisien binomial $\binom{k}{2} = \frac{k(k-1)}{2}$ adalah banyaknya pasangan berbeda yang dapat dibentuk dari $k$ kelompok; di R dihitung dengan `choose(k, 2)`. Rumus $1-(1-\alpha)^{\binom{k}{2}}$ hanyalah pendekatan karena mengandaikan uji-uji tersebut saling bebas, padahal uji berpasangan memakai kelompok yang sama berulang kali; itulah sebabnya hasil simulasi di atas (0.353) lebih rendah daripada angka rumus untuk $k = 6$ (0.537).
 
----
-
 ## Uji F: Membandingkan Dua Varians
 
 ### Distribusi F
@@ -83,19 +81,11 @@ var.test(mesin_A, mesin_B)
 
 **Kesimpulan:** varians mesin A sekitar 2.8 kali varians mesin B ($p = 0.048$). Pada taraf 5%, konsistensi kedua mesin berbeda secara signifikan; mesin B lebih konsisten.
 
-> **Peringatan:** uji F untuk dua varians **sangat peka** terhadap penyimpangan normalitas. Untuk memilih antara uji t *pooled* dan Welch, jangan mengandalkan uji F – cukup gunakan Welch (Pertemuan 11). Peran terpenting distribusi F justru ada di **ANOVA**.
-
 > **Hipotesis nol, hipotesis alternatif, dan uji dua arah.** *Hipotesis nol* ($H_0$) adalah pernyataan "tidak ada perbedaan/efek" yang diuji dan dipertahankan sampai ada bukti yang cukup melawannya. *Hipotesis alternatif* ($H_1$) adalah klaim yang didukung bila $H_0$ ditolak. Pada *uji dua arah*, $H_1$ memakai tanda "$\neq$" sehingga penyimpangan ke kedua arah (rasio terlalu besar atau terlalu kecil) dihitung sebagai bukti melawan $H_0$.
-
-> **p-value* adalah peluang memperoleh statistik uji yang setidaknya seekstrem hasil yang teramati, dengan anggapan $H_0$ benar. Jika $p \le \alpha$, $H_0$ ditolak. *p-value* bukan peluang bahwa $H_0$ benar. Pada uji F dua arah, kedua ekor distribusi dihitung sehingga kodenya memakai `2 * min(pf(...), 1 - pf(...))`.
 
 > **Nilai kritis dan daerah penolakan.** *Nilai kritis* adalah batas pada distribusi statistik uji yang memisahkan daerah penolakan $H_0$ dari daerah penerimaan. Pada uji dua arah dengan $\alpha = 0{,}05$, masing-masing ekor mendapat 2,5%: batas atas `qf(0.975, df1, df2)` dan batas bawah `qf(0.025, df1, df2)`. Jika $F$ hitung melewati nilai kritis, $H_0$ ditolak; keputusan ini setara dengan $p \le \alpha$.
 
-> **Selang kepercayaan (*confidence interval*, CI).** CI 95% adalah rentang nilai yang masuk akal bagi parameter yang ditaksir; bila prosedur diulang berkali-kali, sekitar 95% selang yang dibangun akan memuat nilai parameter sebenarnya. Pada keluaran `var.test` di atas, CI 95% adalah untuk *rasio* varians (1.009341 sampai 7.157439). Karena selang ini tidak memuat angka 1 (varians sama), hasilnya konsisten dengan penolakan $H_0$ ($p = 0.04803$).
-
 > **Uji t *pooled* dan uji t Welch.** Uji t *pooled* mengasumsikan kedua populasi memiliki varians sama, lalu menggabungkan kedua varians sampel menjadi satu taksiran gabungan ($s_p^2$). Uji t Welch tidak mengasumsikan varians sama dan menyesuaikan derajat bebasnya, sehingga lebih aman dipakai sebagai pilihan bawaan.
-
----
 
 ## Logika One-Way ANOVA
 
@@ -142,8 +132,6 @@ ANOVA memformalkan intuisi ini:
 $$F = \frac{\text{variasi antarkelompok (sinyal)}}{\text{variasi dalam kelompok (derau)}}$$
 
 Jika $H_0$ benar, keduanya menaksir varians yang sama sehingga $F \approx 1$. Nilai $F$ yang jauh lebih besar dari 1 menjadi bukti melawan $H_0$.
-
----
 
 ## Dekomposisi Variasi
 
@@ -199,8 +187,6 @@ knitr::kable(data.frame(
 
 > **Pengacakan (*randomization*) dan desain seimbang.** *Pengacakan* adalah penempatan unit percobaan (di sini mahasiswa) ke dalam kelompok perlakuan secara acak, sehingga faktor lain yang tidak diamati cenderung tersebar merata antarkelompok dan asumsi independensi lebih masuk akal. *Desain seimbang* (*balanced design*) adalah desain dengan jumlah observasi yang sama di setiap kelompok ($n_1 = n_2 = \cdots = n_k$), seperti 5 mahasiswa per metode di sini; ANOVA lebih tahan terhadap pelanggaran asumsi bila desainnya seimbang.
 
----
-
 ## Tabel ANOVA
 
 ### Menyusun Tabel
@@ -241,8 +227,6 @@ summary(model_metode)
 
 Hasilnya identik dengan perhitungan manual. $F = 17.16$ jauh melebihi $F$ kritis 3.89, dan *p-value* $= 3.02 \times 10^{-4}$, sehingga $H_0$ **ditolak**: setidaknya satu metode belajar menghasilkan rata-rata skor yang berbeda.
 
-> **[Definisi tambahan T18] *Signif. codes* (tanda bintang) pada keluaran R.** Tanda bintang di samping *p-value* hanyalah ringkasan visual: `***` berarti $p < 0{,}001$, `**` berarti $p < 0{,}01$, `*` berarti $p < 0{,}05$, `.` berarti $p < 0{,}1$, dan spasi kosong berarti $p \ge 0{,}1$. Dalam laporan tetap tuliskan *p-value* aktualnya, bukan hanya bintangnya.
-
 ```{r}
 curve(df(x, dfB, dfW), 0, max(15, F_anova + 2), lwd = 2, xlab = "F", ylab = "Kepadatan",
       main = paste0("F(", dfB, ", ", dfW, "): F hitung = ", round(F_anova, 2)))
@@ -259,8 +243,6 @@ dua <- droplevels(subset(metode, metode != "Proyek"))
 c(t_kuadrat = unname(t.test(skor ~ metode, data = dua, var.equal = TRUE)$statistic^2),
   F = summary(aov(skor ~ metode, data = dua))[[1]][["F value"]][1])
 ```
-
----
 
 ## Asumsi dan Alternatif
 
@@ -291,15 +273,9 @@ bartlett.test(skor ~ metode, data = metode)
 
 Titik QQ-plot mengikuti garis, sebaran residual tiap kelompok serupa, dan rasio SD di bawah 2 – asumsi terpenuhi secara wajar.
 
-> **[Definisi tambahan T19] Independensi.** Observasi dikatakan independen bila nilai satu observasi tidak memengaruhi atau dipengaruhi observasi lain, misalnya tidak ada pengukuran berulang pada subjek yang sama dan tidak ada pengelompokan tersembunyi (kelas, kandang, mesin yang sama). Asumsi ini ditentukan oleh cara data dikumpulkan sehingga tidak dapat dibuktikan dari datanya saja.
+> Observasi dikatakan independen bila nilai satu observasi tidak memengaruhi atau dipengaruhi observasi lain, misalnya tidak ada pengukuran berulang pada subjek yang sama dan tidak ada pengelompokan tersembunyi (kelas, kandang, mesin yang sama). Asumsi ini ditentukan oleh cara data dikumpulkan sehingga tidak dapat dibuktikan dari datanya saja.
 
-> **[Definisi tambahan T20] QQ-plot (*quantile-quantile plot*).** QQ-plot membandingkan kuantil data (di sini residual) dengan kuantil teoretis distribusi normal. Jika data kira-kira normal, titik-titiknya mengikuti garis lurus (`qqline`). Lengkungan sistematis menandakan kemenjuluran, sedangkan titik yang menyimpang jauh di ujung garis menandakan ekor yang berat atau *outlier*. Fungsinya di R: `qqnorm()` dan `qqline()`.
-
-> **[Definisi tambahan T21] Homoskedastisitas dan plot *residual vs fitted*.** *Homoskedastisitas* (kesamaan varians) berarti sebaran data di setiap kelompok kurang lebih sama; kebalikannya disebut *heteroskedastisitas*. Pada plot *residual vs fitted*, sumbu x adalah mean kelompok (nilai *fitted*) dan sumbu y adalah residual. Varians yang sama tampak sebagai pita sebaran dengan tinggi yang kira-kira sama di semua kelompok; pola "corong" (sebaran melebar seiring bertambahnya mean) menandakan varians tidak sama.
-
-> **[Definisi tambahan T22] Uji Bartlett.** Uji Bartlett menguji $H_0$: seluruh varians kelompok sama, melawan $H_1$: setidaknya satu varians berbeda. *p-value* yang kecil berarti kesamaan varians ditolak. Seperti uji F dua varians, uji ini sangat peka terhadap penyimpangan normalitas, sehingga rasio SD dan grafik tetap perlu dilihat.
-
-> **[Definisi tambahan T23] Transformasi data dan prosedur *robust* (tahan).** *Transformasi* adalah penerapan fungsi matematis pada seluruh data (misalnya akar kuadrat atau logaritma) agar data lebih memenuhi asumsi, terutama kesamaan varians dan kenormalan; analisis lalu dilakukan pada skala baru sehingga kesimpulan juga berlaku pada skala tersebut. Sebuah prosedur disebut *robust* (tahan) bila kesimpulannya tetap layak walaupun asumsinya dilanggar secara ringan; ANOVA klasik cukup tahan terhadap penyimpangan normalitas bila kelompok seimbang dan cukup besar, tetapi kurang tahan terhadap varians yang sangat berbeda.
+> QQ-plot (*quantile-quantile plot*) membandingkan kuantil data (di sini residual) dengan kuantil teoretis distribusi normal. Jika data kira-kira normal, titik-titiknya mengikuti garis lurus (`qqline`). Lengkungan sistematis menandakan kemenjuluran, sedangkan titik yang menyimpang jauh di ujung garis menandakan ekor yang berat atau *outlier*. Fungsinya di R: `qqnorm()` dan `qqline()`.
 
 ### Welch ANOVA
 
@@ -309,8 +285,6 @@ Seperti uji t Welch, **Welch ANOVA** tidak mengasumsikan varians sama:
 oneway.test(skor ~ metode, data = metode)                    # Welch (var.equal = FALSE)
 oneway.test(skor ~ metode, data = metode, var.equal = TRUE)  # sama dengan aov()
 ```
-
----
 
 ## Besar Efek dan Uji Lanjut
 
@@ -326,7 +300,7 @@ round(SSB / SST, 3)
 
 Sekitar 74% variasi skor tes dijelaskan oleh metode belajar.
 
-> **[Definisi tambahan T24] Ukuran efek (*effect size*).** Ukuran efek menyatakan *seberapa besar* sebuah perbedaan atau hubungan, sedangkan *p-value* hanya menyatakan seberapa kuat bukti bahwa efeknya ada. Pada sampel yang sangat besar, efek yang sangat kecil pun bisa bermakna secara statistik; sebaliknya pada sampel kecil, efek yang besar bisa saja tidak signifikan. Karena itu ukuran efek seperti $\eta^2$ dilaporkan bersama *p-value*.
+> Ukuran efek menyatakan *seberapa besar* sebuah perbedaan atau hubungan, sedangkan *p-value* hanya menyatakan seberapa kuat bukti bahwa efeknya ada. Pada sampel yang sangat besar, efek yang sangat kecil pun bisa bermakna secara statistik; sebaliknya pada sampel kecil, efek yang besar bisa saja tidak signifikan. Karena itu ukuran efek seperti $\eta^2$ dilaporkan bersama *p-value*.
 
 ### Tukey HSD (*Honestly Significant Difference*)
 
@@ -349,9 +323,7 @@ par(mar = c(5, 4, 4, 2) + 0.1)
 
 > **Cara membaca keluaran `TukeyHSD`.** Kolom `diff` adalah selisih mean pasangan yang ditulis "A-B", yaitu mean A dikurangi mean B (positif berarti A lebih besar). `lwr` dan `upr` adalah batas bawah dan atas selang kepercayaan *simultan*, yaitu selang yang berlaku bersama-sama untuk semua pasangan, sehingga lebih lebar daripada selang uji t biasa. `p adj` adalah *p-value* yang sudah disesuaikan untuk banyaknya perbandingan; inilah yang dibandingkan dengan $\alpha$.
 
-> ***p-hacking*.** *p-hacking* adalah praktik mencoba banyak analisis, uji, atau subset data sampai muncul hasil dengan $p < 0{,}05$, lalu hanya melaporkan hasil yang signifikan itu. Praktik ini menggelembungkan peluang Kesalahan Tipe I dan menghasilkan temuan yang sering tidak dapat direplikasi.
-
----
+> *p-hacking* adalah praktik mencoba banyak analisis, uji, atau subset data sampai muncul hasil dengan $p < 0{,}05$, lalu hanya melaporkan hasil yang signifikan itu. Praktik ini menggelembungkan peluang Kesalahan Tipe I dan menghasilkan temuan yang sering tidak dapat direplikasi.
 
 ## Studi Kasus Komprehensif: Pakan Anak Ayam (`chickwts`)
 
@@ -438,8 +410,6 @@ Residual kira-kira normal dan rasio SD terbesar/terkecil sekitar 1.7 (di bawah 2
 Karena ANOVA hanya menyatakan "ada perbedaan di suatu tempat". Keputusan praktis (pakan mana yang dipilih) membutuhkan uji lanjut dan besar selisih beserta selang kepercayaannya.
 
 > **"Gagal menolak $H_0$" tidak sama dengan "$H_0$ benar".** Ketika *p-value* $> \alpha$ (misalnya *casein* vs *sunflower* dengan *p adj* = 1), kita *gagal menolak* $H_0$: datanya tidak cukup meyakinkan untuk menyatakan adanya perbedaan. Ini bukan bukti bahwa kedua mean persis sama; bisa jadi perbedaan nyata ada tetapi sampelnya terlalu kecil untuk mendeteksinya. Itulah sebabnya selang kepercayaan selisih mean perlu ikut dilihat.
-
----
 
 ## Latihan Mandiri
 
@@ -565,8 +535,6 @@ qf(0.975, 12, 15)          # F kritis atas = 2.96
 
 > **Koreksi Bonferroni.** Koreksi Bonferroni adalah cara sederhana mengendalikan kesalahan Tipe I pada $m$ uji: bandingkan setiap *p-value* dengan $\alpha/m$ (atau, setara, kalikan setiap *p-value* dengan $m$ lalu bandingkan dengan $\alpha$). Misalnya untuk 10 uji pada $\alpha = 0{,}05$, batasnya menjadi $0{,}05/10 = 0{,}005$. Koreksi ini bersifat konservatif (cenderung terlalu hati-hati) dan di R dapat dipakai lewat `p.adjust.method = "bonferroni"` pada `pairwise.t.test()`.
 
----
-
 ## Kesalahan Umum dalam Uji F dan ANOVA
 
 1. **Melakukan banyak uji t alih-alih ANOVA** – kesalahan Tipe I keseluruhan melonjak.
@@ -586,8 +554,6 @@ qf(0.975, 12, 15)          # F kritis atas = 2.96
 
 > **Data menceng (*skewed*).** Data menceng adalah data dengan sebaran tidak simetris: sebagian besar nilai berkumpul di satu sisi dan ada "ekor" panjang di sisi lainnya (menceng kanan bila ekor memanjang ke nilai besar). Data seperti ini sering melanggar asumsi normalitas dan kesamaan varians, dan sering dapat diperbaiki dengan transformasi (akar kuadrat atau logaritma).
 
----
-
 ## Cheat Sheet: Fungsi R yang Digunakan
 
 | Fungsi | Kegunaan |
@@ -606,8 +572,6 @@ qf(0.975, 12, 15)          # F kritis atas = 2.96
 | `reorder(g, y, FUN = median)` | Mengurutkan level faktor menurut median |
 | `droplevels(df)` | Membuang level faktor yang tidak terpakai |
 | `choose(k, 2)` | Banyaknya pasangan dari $k$ kelompok |
-
----
 
 ## Glosarium Istilah
 
@@ -630,8 +594,6 @@ qf(0.975, 12, 15)          # F kritis atas = 2.96
 | **Tukey HSD** | Uji lanjut semua pasangan dengan kendali kesalahan Tipe I keseluruhan |
 | **Familywise Error Rate** | Peluang setidaknya satu kesalahan Tipe I dalam sekumpulan uji |
 
----
-
 ## Rangkuman dan Kesimpulan
 
 1. **Banyak uji t menggelembungkan kesalahan Tipe I**; ANOVA menguji kesamaan $k$ mean dengan **satu** uji.
@@ -641,8 +603,6 @@ qf(0.975, 12, 15)          # F kritis atas = 2.96
 5. **ANOVA signifikan hanya berarti "ada perbedaan di suatu tempat"**: lanjutkan dengan **Tukey HSD** dan laporkan $\eta^2$ serta selisih mean dengan CI.
 
 **Jembatan ke sesi berikutnya:** bagaimana jika ada **dua** faktor sekaligus – misalnya jenis suplemen **dan** dosis pada `ToothGrowth`? Pertemuan 13 membahas **Two-Way ANOVA**, termasuk konsep **interaksi**: efek satu faktor yang bergantung pada taraf faktor lainnya.
-
----
 
 ## Referensi Pendukung
 
