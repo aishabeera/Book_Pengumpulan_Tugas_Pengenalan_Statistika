@@ -31,6 +31,7 @@ book:
     - chapters/Bab-10.qmd
     - chapters/Bab-11.qmd
     - chapters/Bab-12.qmd
+    - chapters\Bab-13.qmd
     - references/referensi.qmd
 
 bibliography:
